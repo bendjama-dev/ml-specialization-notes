@@ -228,3 +228,46 @@
 
 * Multiclass classification problems require a specialized output layer formulation to handle multiple categories natively.
 * The next video will introduce the Softmax regression algorithm, which generalizes logistic regression to handle multiclass outcomes.
+
+
+## Video 2.7: Softmax Regression
+
+### Key Concepts
+
+* **Softmax Regression**: A generalization of logistic regression used to handle multiclass classification problems where the target variable $y$ can take on $N$ possible values ($y \in \{1, 2, \dots, N\}$).
+* **Softmax Function**: The mathematical operation that converts a vector of raw scores ($z_j$) into a probability distribution where all category probabilities ($a_j$) sum to $1$.
+* **Cross-Entropy Loss for Multiclass**: A loss function defined as $-\log(a_j)$ when the true label is $y = j$, heavily penalizing incorrect predictions and incentivizing high probability for the correct class.
+
+### Topics Covered
+
+* Generalizing binary logistic regression (two outputs) to multiclass contexts (four or more outputs)
+* Mathematical equations for computing linear terms $z_j$ and activation probabilities $a_j$ in softmax regression
+* The property that all output probabilities add up to $1$ by construction
+* Defining the loss function and cost function for softmax regression
+
+### Softmax Mathematical Formulation
+
+* **Linear Component**: For each class $j = 1, \dots, N$:
+
+$$z_j = \vec{w}_j \cdot \vec{x} + b_j$$
+
+
+* **Softmax Activation Function**:
+
+$$a_j = P(y = j \mid \vec{x}) = \frac{e^{z_j}}{\sum_{k=1}^{N} e^{z_k}}$$
+
+
+
+*(Note: The sum of all $a_j$ from $j=1$ to $N$ always equals $1$.)*
+* **Softmax Loss Function**:
+If the true label is $y = j$, the loss is:
+
+$$\text{Loss} = -\log(a_j)$$
+
+
+
+### Notes
+
+* When applied to a binary classification problem ($N = 2$), softmax regression simplifies and reduces to standard logistic regression.
+* The loss function incentivizes the algorithm to make the predicted probability $a_j$ for the true class as close to $1$ as possible.
+* The next video will incorporate softmax regression into a neural network architecture for multiclass classification.
