@@ -195,3 +195,36 @@
 
 * Non-linear activation functions (such as ReLU) provide the crucial twist needed to unlock the expressive power of deep neural networks.
 * The next video will introduce multi-class classification, extending classification beyond binary outcomes (0 or 1) to multiple categories.
+
+
+## Video 2.6: Multiclass Classification
+
+### Key Concepts
+
+* **Multiclass Classification**: A classification problem where the target variable $y$ can take on more than two discrete categorical values (e.g., recognizing digits $0$ through $9$, diagnosing multiple diseases, or inspecting factory parts for various defect types).
+* **Probability Distribution over Classes**: Instead of estimating a single probability for $y = 1$ (as in binary classification), multiclass classification estimates the probabilities for every possible target category simultaneously.
+
+### Topics Covered
+
+* Definition and real-world examples of multiclass classification problems (zip code reading, medical diagnosis, and factory defect inspection)
+* Comparison between binary classification datasets and multiclass classification datasets
+* Decision boundaries for separating multiple distinct categories in input feature space
+* Introduction to the Softmax regression algorithm and its application in neural networks for multiclass problems
+
+### Binary vs. Multiclass Classification
+
+* **Binary Classification**
+* **Target Values ($y$)**: Restricted to two discrete classes ($0$ or $1$).
+* **Goal**: Estimate the single probability that $y = 1$ given features $\vec{x}$.
+
+
+* **Multiclass Classification**
+* **Target Values ($y$)**: Expands to three or more discrete categories (e.g., $1, 2, 3, \dots, K$).
+* **Goal**: Estimate the individual probability for each category ($P(y = 1\vert{}\vec{x}), P(y = 2\vert{}\vec{x}), \dots$) so that all probabilities sum to $1$.
+
+
+
+### Notes
+
+* Multiclass classification problems require a specialized output layer formulation to handle multiple categories natively.
+* The next video will introduce the Softmax regression algorithm, which generalizes logistic regression to handle multiclass outcomes.
