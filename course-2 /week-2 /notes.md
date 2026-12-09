@@ -271,3 +271,44 @@ $$\text{Loss} = -\log(a_j)$$
 * When applied to a binary classification problem ($N = 2$), softmax regression simplifies and reduces to standard logistic regression.
 * The loss function incentivizes the algorithm to make the predicted probability $a_j$ for the true class as close to $1$ as possible.
 * The next video will incorporate softmax regression into a neural network architecture for multiclass classification.
+
+
+
+
+## Video 2.8: Neural Networks with Softmax Output
+
+### Key Concepts
+
+* **Softmax Output Layer**: Placing softmax units in the final layer of a neural network to output probability estimates across multiple classes ($N$ categories, e.g., $10$ digits).
+* **Joint Dependency of Softmax Activations**: Unlike element-wise activations (such as sigmoid, ReLU, or linear) where each $a_j$ depends only on $z_j$, every softmax activation $a_j$ depends on *all* linear values $z_1, z_2, \dots, z_N$ simultaneously.
+* **Sparse Categorical Crossentropy**: The TensorFlow loss function corresponding to multiclass cross-entropy loss when each training example belongs to a single discrete category (sparse labels).
+
+### Topics Covered
+
+* Extending a neural network from binary output to a 10-unit softmax output layer for handwritten digit classification
+* Forward propagation through hidden layers and into a softmax output layer (with explicit layer notation such as $z_j^{[3]}$)
+* Key structural difference between softmax and element-wise activation functions
+* TensorFlow implementation overview and a warning that a more numerically accurate implementation will be shown next
+
+### Forward Propagation & Softmax Property
+
+* **Hidden to Output Computation (Example: 10 Output Units in Layer 3)**
+* Computes linear values $z_1^{[3]}, z_2^{[3]}, \dots, z_{10}^{[3]}$ using previous activations $\vec{a}^{[2]}$ along with layer parameters $\vec{w}_j^{[3]}$ and $b_j^{[3]}$.
+* Converts them into probabilities $a_1^{[3]}$ through $a_{10}^{[3]}$ via softmax so they sum to $1$.
+
+
+* **Why Softmax Is Different from Element-Wise Activations**
+* Standard activations compute $a_j = g(z_j)$ independently for each unit.
+* Softmax computes each probability using the full sum $\sum_{k=1}^{N} e^{z_k}$ in the denominator, tying every output $a_j$ to all $z$ values in that layer.
+
+
+
+### TensorFlow Implementation Notes
+
+* **Architecture & Loss**: Uses hidden layers (e.g., 25 and 15 ReLU units), a 10-unit softmax output layer, and `SparseCategoricalCrossentropy` as the loss function ("categorical" for multiple classes, "sparse" because each example has a single class label).
+* **Important Caveat**: The direct softmax-in-output-layer code shown here works conceptually, but a recommended alternative formulation in the next video improves numerical accuracy in TensorFlow.
+
+### Notes
+
+* Each item in a multiclass dataset belongs to one category at a time rather than multiple categories simultaneously, which is why the label representation is termed sparse.
+* The next video introduces a refined TensorFlow implementation for better numerical precision when training softmax neural networks.
