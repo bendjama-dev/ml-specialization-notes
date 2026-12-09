@@ -312,3 +312,42 @@ $$\text{Loss} = -\log(a_j)$$
 
 * Each item in a multiclass dataset belongs to one category at a time rather than multiple categories simultaneously, which is why the label representation is termed sparse.
 * The next video introduces a refined TensorFlow implementation for better numerical precision when training softmax neural networks.
+
+
+
+
+## Video 2.9: Improved Implementation of Softmax
+
+### Key Concepts
+
+* **Numerical Round-Off Error**: Small inaccuracies introduced by computers because floating-point numbers have finite memory and precision, depending on how algebraic expressions are evaluated step-by-step.
+* **Logits**: The raw linear output values ($z$) produced by a layer before applying an activation or softmax function.
+* **`from_logits=True`**: A TensorFlow loss function argument indicating that the model's output layer produces raw linear values ($z$) rather than probabilities, allowing TensorFlow to combine and rearrange activation and loss calculations for greater numerical accuracy.
+
+### Topics Covered
+
+* How different algebraic evaluations of the same expression (e.g., $2/10{,}000$) can produce floating-point round-off errors
+* Reducing numerical round-off error in both logistic regression and softmax neural networks by letting TensorFlow combine the activation and loss computation
+* How to configure the output layer (`activation='linear'`) and loss function (`from_logits=True`) in TensorFlow
+* Obtaining actual probability predictions after training when the output layer outputs logits instead of probabilities
+
+### Recommended TensorFlow Pattern for Numerical Stability
+
+* **Output Layer Configuration**
+* Use a **linear** activation function (`activation='linear'`) so the output layer outputs raw logits ($z_1, \dots, z_N$) instead of intermediate probabilities.
+
+
+* **Loss Function Configuration**
+* Pass `from_logits=True` into the loss function (such as `BinaryCrossentropy(from_logits=True)` or `SparseCategoricalCrossentropy(from_logits=True)`).
+* Allows TensorFlow to rearrange mathematical terms and avoid extreme values from $e^z$ or $e^{-z}$ (very large or very small numbers).
+
+
+* **Getting Probabilities at Inference Time**
+* Because the network outputs logits ($z$) rather than probabilities ($a$), apply the corresponding activation/softmax function afterward (e.g., passing logits through `tf.nn.softmax(...)` or sigmoid) when actual class probabilities are needed.
+
+
+
+### Notes
+
+* Using `from_logits=True` is conceptually equivalent to computing activations separately first, but is more numerically accurate—especially for softmax—at the cost of slightly less direct/readable code.
+* The next video introduces **multi-label classification**.
