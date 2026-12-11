@@ -351,3 +351,40 @@ $$\text{Loss} = -\log(a_j)$$
 
 * Using `from_logits=True` is conceptually equivalent to computing activations separately first, but is more numerically accurate—especially for softmax—at the cost of slightly less direct/readable code.
 * The next video introduces **multi-label classification**.
+
+
+
+
+
+## Video 2.10: The Adam Optimization Algorithm
+
+### Key Concepts
+
+* **Adam (Adaptive Moment Estimation)**: An advanced optimization algorithm that dynamically adapts learning rates during training, typically converging faster than standard gradient descent.
+* **Per-Parameter Adaptive Learning Rates**: Instead of using a single global learning rate across all parameters, Adam maintains separate adaptive learning rates ($\alpha_1, \alpha_2, \dots$) for each individual weight and bias.
+* **Direction-Based Adaptation**: Increases the effective step size when a parameter moves consistently in the same direction, and decreases it when a parameter oscillates back and forth.
+
+### Topics Covered
+
+* Limitations of fixed learning rates in standard gradient descent (slow progress when too small; oscillation/overshooting when too large)
+* Intuition behind how Adam adjusts learning rates per parameter
+* Configuring Adam in TensorFlow (`tf.keras.optimizers.Adam(learning_rate=1e-3)`) during model compilation
+* Why Adam is widely used as a default optimizer in practice
+
+### How Adam Adapts Learning Rates
+
+* **Consistent Direction (Smooth Progress)**
+* When a parameter repeatedly updates in roughly the same direction, Adam increases its learning rate to move faster toward the minimum.
+
+
+* **Oscillating Behavior (Bouncing Back and Forth)**
+* When a parameter alternates directions across steps, Adam reduces its learning rate to dampen oscillation and follow a smoother path.
+
+
+
+### TensorFlow Usage & Practical Notes
+
+* **Model Compilation**: Passed via the `optimizer` argument in `.compile(...)`, such as `optimizer=tf.keras.optimizers.Adam(learning_rate=1e-3)`.
+* **Initial Learning Rate Tuning**: A default like `1e-3` ($10^{-3}$) is a common starting point, and testing a few larger or smaller values can still speed up training, though Adam is generally more forgiving than basic gradient descent.
+* **Industry Practice**: Widely favored over plain gradient descent for training neural networks due to faster convergence.
+* **Up Next**: Exploring alternative neural network layer types.
