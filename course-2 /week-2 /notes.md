@@ -388,3 +388,40 @@ $$\text{Loss} = -\log(a_j)$$
 * **Initial Learning Rate Tuning**: A default like `1e-3` ($10^{-3}$) is a common starting point, and testing a few larger or smaller values can still speed up training, though Adam is generally more forgiving than basic gradient descent.
 * **Industry Practice**: Widely favored over plain gradient descent for training neural networks due to faster convergence.
 * **Up Next**: Exploring alternative neural network layer types.
+
+
+
+## Video 2.11: Additional Layer Types (Convolutional Layers)
+
+### Key Concepts
+
+* **Dense Layer**: A standard neural network layer where every neuron receives inputs from *all* activation values in the preceding layer.
+* **Convolutional Layer**: A specialized layer where each neuron looks at only a limited, localized window or region of the input (such as a small rectangular patch of an image or a time window of a signal) rather than the entire input.
+* **Convolutional Neural Network (CNN)**: A neural network architecture composed of one or more convolutional layers, frequently used for spatial or sequential data like images and time series.
+
+### Topics Covered
+
+* Contrast between dense layers and convolutional layers
+* Intuition behind convolutional layers using 2D image inputs (handwritten digits) and 1D time-series inputs (ECG / EKG signals)
+* Computational and generalization benefits of localized receptive fields
+* Modern neural network architectures built by combining different layer types (e.g., Transformers, LSTMs, attention models)
+
+### Dense vs. Convolutional Layers
+
+* **Dense Layer**
+* **Connectivity**: Each neuron connects to every activation from the prior layer.
+* **Behavior**: Full global connectivity across all features/units in the previous layer.
+
+
+* **Convolutional Layer**
+* **Connectivity**: Each neuron attends only to a restricted local region/window (e.g., $x_1\text{–}x_{20}$, $x_{11}\text{–}x_{30}$, etc. along a 100-point ECG signal).
+* **Advantages**: Faster computation, reduced need for training data, and lower risk of overfitting.
+* **Design Choices**: Window size per neuron and number of units per layer.
+
+
+
+### Notes
+
+* Convolutional layers are not required for completing the course assignments, though the intuition helps explain how specialized layers improve performance on structured data.
+* Modern deep learning research frequently focuses on designing new layer types and stacking them as modular building blocks (such as in Transformers, LSTMs, and attention mechanisms).
+* This concludes the required videos for the week, leading into practical advice for building machine learning systems next week.
